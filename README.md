@@ -24,7 +24,7 @@ submissions/    arquivos de submissão gerados (não versionados)
 ```bash
 python -m venv .venv
 .venv\Scripts\activate          # Windows
-pip install -r requirements.txt
+pip install -r requirements.txt   # lightgbm fixado em 4.6.0 (4.7.0 quebra no Windows)
 python -m ipykernel install --user --name attrition
 ```
 
@@ -35,4 +35,4 @@ ou use a CLI: `kaggle competitions download -c playground-series-s6e12 -p data` 
 
 | Notebook | Modelo | CV AUC | LB público |
 |---|---|---|---|
-| 02_baseline | LightGBM 5-fold | — | — |
+| 02_baseline | LightGBM 5-fold (features brutas) | 0.83511 | — |

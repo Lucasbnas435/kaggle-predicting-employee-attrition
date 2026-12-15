@@ -2,7 +2,7 @@ numpy
 pandas
 pyarrow
 scikit-learn
-lightgbm
+lightgbm==4.6.0  # 4.7.0 quebra no Windows (access violation em LGBM_DatasetSetField)
 xgboost
 catboost
 matplotlib
