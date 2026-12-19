@@ -25,3 +25,6 @@ kaggle.json
 .DS_Store
 Thumbs.db
 access_token
+
+# CatBoost training logs
+catboost_info/
