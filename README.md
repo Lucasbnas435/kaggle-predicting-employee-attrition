@@ -14,8 +14,9 @@ Competition details in [`docs/overview.md`](docs/overview.md) and [`docs/data.md
 ```
 data/           competition data + original dataset (not versioned)
 docs/           competition and data descriptions
-notebooks/      01_eda.ipynb, 02_baseline.ipynb, ...
-models/         model artifacts and OOF/test predictions (not versioned)
+notebooks/      one notebook per step (see Experiments)
+src/            shared code: data loading, CV loop, features, model wrappers
+models/         OOF/test predictions, folds, selected feature set (not versioned)
 submissions/    generated submission files (not versioned)
 ```
 
@@ -53,6 +54,24 @@ kaggle competitions submissions -c playground-series-s6e12
 
 ## Experiments
 
-| Notebook | Model | CV AUC | Public LB |
+All models use the same 5 stratified folds (`models/folds.npy`), so their OOF predictions can be blended.
+Unless noted, training folds also include the original dataset rows with weight 3.
+
+| Notebook | Model / experiment | CV AUC | Public LB |
 |---|---|---|---|
-| 02_baseline | LightGBM 5-fold (raw features) | 0.83511 | — |
+| 02_baseline | LightGBM, raw features | 0.83511 | — |
+| 03_original_data | + original rows (best of weights 1/3/5, original-data TE) | 0.83525 | — |
+| 04_features | feature blocks (scores, ratios, numeric-as-categorical, in-fold TE) | no gain | — |
+| 05_lgbm_tuned | LightGBM, Optuna params, lr 0.03, 3 seeds | 0.83634 | — |
+| 06_xgb_tuned | XGBoost, Optuna params, lr 0.03, 2 seeds | 0.83627 | — |
+| 07_catboost | CatBoost, depth 6, lr 0.06 | 0.83580 | — |
+| 08_logreg | Spline logistic regression | 0.83214 | — |
+| 09_ensemble | Logistic-regression stacking of 02 + 05–08 (honest CV) | **0.83644** | — |
+
+Findings:
+- The signal is mostly additive: Optuna picked depth-3 trees with strong regularization, and no engineered
+  feature block improved CV (numeric-as-categorical copies overfit, −0.004).
+- The original dataset adds little (+0.00014), unlike many Playground competitions.
+- Models are highly correlated (rank correlation ≥ 0.985), so the ensemble gain over the best single model is small (+0.0001).
+
+Run order: `01` → `02` → `03` → `04` (writes `models/feature_set.json`) → `05`–`08` (any order) → `09`.
