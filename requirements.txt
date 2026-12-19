@@ -10,3 +10,4 @@ seaborn
 jupyterlab
 ipykernel
 kaggle
+optuna
