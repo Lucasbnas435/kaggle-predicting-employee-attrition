@@ -123,7 +123,7 @@ class LogRegModel:
                 SplineTransformer(n_knots=self.n_knots, degree=3, extrapolation="linear"),
             ), nums),
         ])
-        return make_pipeline(pre, LogisticRegression(C=self.C, max_iter=2000))
+        return make_pipeline(pre, LogisticRegression(alpha=1 / self.C, max_iter=2000))
 
     def fit_predict(self, X_tr, y_tr, w_tr, X_va, y_va, X_te):
         X_tr = X_tr.fillna(X_tr.median(numeric_only=True))
