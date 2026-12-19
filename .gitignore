@@ -1,8 +1,8 @@
-# Dados da competição (baixar do Kaggle)
+# Competition and original data (download with the Kaggle CLI)
 data/*
 !data/.gitkeep
 
-# Saídas geradas
+# Generated outputs
 submissions/*
 !submissions/.gitkeep
 models/*
@@ -16,11 +16,12 @@ __pycache__/
 venv/
 .env
 
-# Credenciais
+# Credentials
 kaggle.json
 
-# Editores / SO
+# Editors / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+access_token
