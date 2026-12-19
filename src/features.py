@@ -98,3 +98,28 @@ def orig_target_encoding(
         orig[te_name] = te_vals
         orig[cnt_name] = cnt_vals
     return comp_frames, orig, names
+
+
+def build_frames(train, test, orig, num_cat_source_cols):
+    """Build train/test/original frames with every engineered feature (see 04_features)."""
+    frames = []
+    num_cat_cols = []
+    for df in (train, test, orig):
+        df = add_ratio_features(add_score_features(df))
+        df, num_cat_cols = add_num_as_cat(df, num_cat_source_cols)
+        frames.append(df)
+    train_f, test_f, orig_f = to_category(frames, CAT_COLS + num_cat_cols)
+    for df, flag in ((train_f, 0), (test_f, 0), (orig_f, 1)):
+        df["is_original"] = flag
+    return train_f, test_f, orig_f
+
+
+def load_feature_set():
+    """Feature set selected in 04_features: (features, te_cols, orig_weight, num_cat_source_cols)."""
+    import json
+
+    from .utils import MODELS
+
+    fs = json.loads((MODELS / "feature_set.json").read_text())
+    te_cols = [c if isinstance(c, str) else tuple(c) for c in fs["te_cols"]]
+    return fs["features"], te_cols, fs["orig_weight"], fs["num_cat_source_cols"]
