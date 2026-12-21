@@ -71,7 +71,7 @@ Unless noted, training folds also include the original dataset rows with weight 
 | 10_value_te | XGBoost depth 2 + value-level TE | 0.83656 | — |
 | 10_value_te | GLM-start LightGBM (residual boosting) + value-level TE | 0.83670 | — |
 | 11_bank_stack | Nested LR stack of our 8 models | 0.83685 | — |
-| 11_bank_stack | Nested LR stack of the public OOF super-bank (393 models) | **0.83785** | — |
+| 11_bank_stack | Nested LR stack of the public OOF super-bank (393 models) | **0.83785** | 0.83878 |
 | 11_bank_stack | Bank + our 8 models | 0.83783 | — |
 | 12_public_blend | Rank blend of the bank stack with the best public submission (w = 0.10 / 0.25 / 0.50) | — | — |
 
