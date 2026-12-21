@@ -66,12 +66,34 @@ Unless noted, training folds also include the original dataset rows with weight 
 | 06_xgb_tuned | XGBoost, Optuna params, lr 0.03, 2 seeds | 0.83627 | 0.83744 |
 | 07_catboost | CatBoost, depth 6, lr 0.06 | 0.83580 | 0.83688 |
 | 08_logreg | Spline logistic regression | 0.83214 | 0.83343 |
-| 09_ensemble | Logistic-regression stacking of 02 + 05–08 (honest CV) | **0.83644** | 0.83753 |
+| 09_ensemble | Logistic-regression stacking of 02 + 05–08 (honest CV) | 0.83644 | 0.83753 |
+| 10_value_te | LightGBM 3 leaves + nested value-level TE (no original rows) | 0.83651 | — |
+| 10_value_te | XGBoost depth 2 + value-level TE | 0.83656 | — |
+| 10_value_te | GLM-start LightGBM (residual boosting) + value-level TE | 0.83670 | — |
+| 11_bank_stack | Nested LR stack of our 8 models | 0.83685 | — |
+| 11_bank_stack | Nested LR stack of the public OOF super-bank (393 models) | **0.83785** | — |
+| 11_bank_stack | Bank + our 8 models | 0.83783 | — |
+| 12_public_blend | Rank blend of the bank stack with the best public submission (w = 0.10 / 0.25 / 0.50) | — | — |
 
 Findings:
 - The signal is mostly additive: Optuna picked depth-3 trees with strong regularization, and no engineered
   feature block improved CV (numeric-as-categorical copies overfit, −0.004).
 - The original dataset adds little (+0.00014), unlike many Playground competitions.
 - Models are highly correlated (rank correlation ≥ 0.985), so the ensemble gain over the best single model is small (+0.0001).
+- The generator writes numbers as text tokens: attrition jumps at exact values (a staircase at each integer of the
+  1-10 scores). Nested target encoding of every exact value plus 3-4 leaf trees beats every earlier model.
+- Our models add nothing to a stack of the 393 public bank members (−0.00002, a tie).
 
-Run order: `01` → `02` → `03` → `04` (writes `models/feature_set.json`) → `05`–`08` (any order) → `09`.
+Run order: `01` → `02` → `03` → `04` (writes `models/feature_set.json`) → `05`–`08` and `10` (any order) → `09` → `11` → `12`.
+Notebooks `11` and `12` need the public files below in `data/`.
+
+## Public work used
+
+- OOF super-bank: `kaggle datasets download dariushafshar/s6e12-oof-super-bank -p data/oof_bank --unzip`
+  ([dataset](https://www.kaggle.com/datasets/dariushafshar/s6e12-oof-super-bank); 393 members from 32 public
+  banks, licences and authors in its `members.csv`). Only its `.npy`/`.csv` data files are read.
+- Best public submission for `12_public_blend`:
+  `kaggle kernels output malyshevdanil/s6e12-risk-conditional-attrition-ensemble -p data/public_subs/malyshevdanil --file-pattern "^submission\.csv$"`.
+- Ideas behind `10_value_te`: [goodpjw2008's S6E12 series](https://www.kaggle.com/code/goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-83955),
+  [Naji's pure LightGBM](https://www.kaggle.com/code/najiama/pure-lightgbm-cv-0-83660-lb-0-83813),
+  [megayak's per-value TE + GLM-boosted trees](https://www.kaggle.com/code/megayak/s6e12-per-value-te-glm-boosted-shallow-trees).
