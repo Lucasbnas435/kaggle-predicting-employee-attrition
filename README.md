@@ -59,13 +59,13 @@ Unless noted, training folds also include the original dataset rows with weight 
 
 | Notebook | Model / experiment | CV AUC | Public LB |
 |---|---|---|---|
-| 02_baseline | LightGBM, raw features | 0.83511 | — |
+| 02_baseline | LightGBM, raw features | 0.83511 | 0.83671 |
 | 03_original_data | + original rows (best of weights 1/3/5, original-data TE) | 0.83525 | — |
 | 04_features | feature blocks (scores, ratios, numeric-as-categorical, in-fold TE) | no gain | — |
 | 05_lgbm_tuned | LightGBM, Optuna params, lr 0.03, 3 seeds | 0.83634 | 0.83757 |
-| 06_xgb_tuned | XGBoost, Optuna params, lr 0.03, 2 seeds | 0.83627 | — |
-| 07_catboost | CatBoost, depth 6, lr 0.06 | 0.83580 | — |
-| 08_logreg | Spline logistic regression | 0.83214 | — |
+| 06_xgb_tuned | XGBoost, Optuna params, lr 0.03, 2 seeds | 0.83627 | 0.83744 |
+| 07_catboost | CatBoost, depth 6, lr 0.06 | 0.83580 | 0.83688 |
+| 08_logreg | Spline logistic regression | 0.83214 | 0.83343 |
 | 09_ensemble | Logistic-regression stacking of 02 + 05–08 (honest CV) | **0.83644** | 0.83753 |
 
 Findings:
