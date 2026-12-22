@@ -69,11 +69,11 @@ Unless noted, training folds also include the original dataset rows with weight 
 | 09_ensemble | Logistic-regression stacking of 02 + 05–08 (honest CV) | 0.83644 | 0.83753 |
 | 10_value_te | LightGBM 3 leaves + nested value-level TE (no original rows) | 0.83651 | — |
 | 10_value_te | XGBoost depth 2 + value-level TE | 0.83656 | — |
-| 10_value_te | GLM-start LightGBM (residual boosting) + value-level TE | 0.83670 | — |
-| 11_bank_stack | Nested LR stack of our 8 models | 0.83685 | — |
+| 10_value_te | GLM-start LightGBM (residual boosting) + value-level TE | 0.83670 | 0.83826 |
+| 11_bank_stack | Nested LR stack of our 8 models | 0.83685 | 0.83822 |
 | 11_bank_stack | Nested LR stack of the public OOF super-bank (393 models) | **0.83785** | 0.83878 |
 | 11_bank_stack | Bank + our 8 models | 0.83783 | — |
-| 12_public_blend | Rank blend of the bank stack with the best public submission (w = 0.10 / 0.25 / 0.50) | — | — |
+| 12_public_blend | Rank blend of the bank stack with the best public submission (w = 0.10 / 0.25) | — | 0.83953 / 0.83949 |
 
 Findings:
 - The signal is mostly additive: Optuna picked depth-3 trees with strong regularization, and no engineered
