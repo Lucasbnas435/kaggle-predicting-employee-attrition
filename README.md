@@ -77,6 +77,9 @@ Unless noted, training folds also include the original dataset rows with weight 
 | 13_stack_v2 | Nested LR stack: bank + 58 members from 6 refreshed banks + own (459) | **0.83797** | 0.83874 |
 | 13_stack_v2 | Nested LightGBM stacker on the same members | 0.83751 | — |
 | 14_blend_v2 | Rank blend of stack v2 with goodpjw2008's public file (w = 0.05 / 0.10) | — | **0.83956** / 0.83955 |
+| 15_stack_v3 | Nested LR, wider C grid, C picked over 3 inner holdouts | 0.83799 | — |
+| 15_stack_v3 | Nested non-negative LR (member weights >= 0) | 0.83769 | — |
+| 16_blend_v3 | Rank blend of stack v2 with a two-file honest public partner (w = 0.05 / 0.10) | — | 0.83955 / 0.83954 |
 
 Findings:
 - The signal is mostly additive: Optuna picked depth-3 trees with strong regularization, and no engineered
@@ -88,12 +91,17 @@ Findings:
 - Our models add nothing to a stack of the 393 public bank members (−0.00002, a tie).
 - Refreshing the public banks (58 new valid members) lifts the nested stack by +0.00012 (5/5 folds); a LightGBM
   stacker is worse than logistic regression (−0.00034).
+- Level 2 is saturated: a wider C grid with three inner holdouts ties v2 (+0.00002, 2/5 folds), and constraining
+  member weights to be non-negative loses 0.00028 (0/5 folds); the unconstrained stack gives ~45% of the members
+  negative weights, and those contrasts between near-identical members carry signal.
+- Spreading the public partner over two honest files (16) scores the same as one (14) on the public split
+  (0.83955 vs 0.83956); it is kept as the less author-dependent choice for the private split.
 - Not used on purpose: the newest top public files (NARWHAL, LB 0.84165) infer public-split labels from hundreds
   of public scores, which is not expected to carry over to the private leaderboard.
 - Kaggle GPU notebooks were considered but not used: the GPU model families (RealMLP on tokens, generative
   transformers) are already in the banks, and our own members add nothing to the stack.
 
-Run order: `01` → `02` → `03` → `04` (writes `models/feature_set.json`) → `05`–`08` and `10` (any order) → `09` → `11` → `12` → `13` → `14`.
+Run order: `01` → `02` → `03` → `04` (writes `models/feature_set.json`) → `05`–`08` and `10` (any order) → `09` → `11` → `12` → `13` → `14` → `15` → `16`.
 Notebooks `11` and `12` need the public files below in `data/`.
 
 ## Public work used
@@ -105,7 +113,8 @@ Notebooks `11` and `12` need the public files below in `data/`.
   next2060/s6e12-oof-judge, superduperspacezebra/s6e12-giraffe-pure-oof-bank, lucifer19/golden-signal-s6e12-members,
   goodpjw2008/s6e12-attrition-series-artifacts, amanatar/s6e12-5fold-canonical-oof-bank,
   noir1112/s6e12-attrition-oof-and-test-prediction-bank. Validation report: `models/extra_banks_report.csv`.
-- Public partner for `14_blend_v2`: output of goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-83956.
+- Public partner for `14_blend_v2`: output of goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-83956
+  (`data/public_subs_v2/goodpjw2008`); `16_blend_v3` averages it with the malyshevdanil file below.
 - Best public submission for `12_public_blend`:
   `kaggle kernels output malyshevdanil/s6e12-risk-conditional-attrition-ensemble -p data/public_subs/malyshevdanil --file-pattern "^submission\.csv$"`.
 - Ideas behind `10_value_te`: [goodpjw2008's S6E12 series](https://www.kaggle.com/code/goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-83955),
