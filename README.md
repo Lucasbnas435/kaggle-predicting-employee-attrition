@@ -74,9 +74,9 @@ Unless noted, training folds also include the original dataset rows with weight 
 | 11_bank_stack | Nested LR stack of the public OOF super-bank (393 models) | **0.83785** | 0.83878 |
 | 11_bank_stack | Bank + our 8 models | 0.83783 | — |
 | 12_public_blend | Rank blend of the bank stack with the best public submission (w = 0.10 / 0.25) | — | 0.83953 / 0.83949 |
-| 13_stack_v2 | Nested LR stack: bank + 58 members from 6 refreshed banks + own (459) | **0.83797** | — |
+| 13_stack_v2 | Nested LR stack: bank + 58 members from 6 refreshed banks + own (459) | **0.83797** | 0.83874 |
 | 13_stack_v2 | Nested LightGBM stacker on the same members | 0.83751 | — |
-| 14_blend_v2 | Rank blend of stack v2 with goodpjw2008's public file (w = 0.05 / 0.10 / 0.20) | — | — |
+| 14_blend_v2 | Rank blend of stack v2 with goodpjw2008's public file (w = 0.05 / 0.10) | — | **0.83956** / 0.83955 |
 
 Findings:
 - The signal is mostly additive: Optuna picked depth-3 trees with strong regularization, and no engineered
