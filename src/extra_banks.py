@@ -1,7 +1,8 @@
 """Load extra public OOF banks published after the super-bank snapshot (2026-12-17).
 
 Each bank is downloaded into data/extra_banks/<owner>__<slug>/ with the Kaggle CLI. Members are discovered from
-file names (an `oof` file and its `test` partner), read as data only (np.load with allow_pickle=False, CSV),
+file names (an `oof` file and its `test` partner, or `oof/x` and `test/x`), read as data only (np.load with
+allow_pickle=False, CSV, Parquet),
 and checked the same way the super-bank checks its members:
 
 1. lengths 699,689 / 299,867, finite, not constant; CSV tables aligned by `id`;
@@ -48,6 +49,10 @@ def _partner(path: Path) -> Path | None:
             cand = path.with_name(name.replace(a, b, 1))
             if cand.exists():
                 return cand
+    if path.parent.name.lower() == "oof":  # oof/predictions.parquet <-> test/predictions.parquet
+        cand = path.parent.parent / "test" / name
+        if cand.exists():
+            return cand
     return None
 
 
@@ -56,15 +61,20 @@ def _member_name(bank: str, path: Path) -> str:
     return f"{bank.split('__')[0]}_{stem}"
 
 
-def _read_csv_members(oof_path: Path, test_path: Path, train_ids, test_ids):
-    """Yield (column, oof, test, fold_labels) from a CSV pair (wide: one column per model; long: a `pred` column)."""
-    o, t = pd.read_csv(oof_path), pd.read_csv(test_path)
+def _read_table(path: Path) -> pd.DataFrame:
+    return pd.read_parquet(path) if path.suffix == ".parquet" else pd.read_csv(path)
+
+
+def _read_table_members(oof_path: Path, test_path: Path, train_ids, test_ids):
+    """Yield (column, oof, test, fold_labels) from a CSV/Parquet pair (wide: one column per model; long: `pred`)."""
+    o, t = _read_table(oof_path), _read_table(test_path)
     if "id" in o.columns:
         o = o.set_index("id").reindex(train_ids)
     if "id" in t.columns:
         t = t.set_index("id").reindex(test_ids)
-    skip = {"id", "fold", "target", "attrition", "y", "label"}
-    folds = o["fold"].values if "fold" in o.columns else None
+    skip = {"id", "fold", "fold_id", "target", "attrition", "y", "label"}
+    fold_col = next((c for c in ("fold", "fold_id") if c in o.columns), None)
+    folds = o[fold_col].values if fold_col else None
     cols = [c for c in o.columns if c not in skip and c in t.columns and pd.api.types.is_numeric_dtype(o[c])]
     if not cols and "pred" in o.columns:
         cols = ["pred"]
@@ -79,7 +89,8 @@ def discover(train_ids, test_ids):
     for bank_dir in sorted(p for p in EXTRA.iterdir() if p.is_dir()):
         bank = bank_dir.name
         for path in sorted(bank_dir.rglob("*")):
-            if path.suffix not in (".npy", ".csv") or "oof" not in path.name.lower():
+            in_oof_dir = path.parent.name.lower() == "oof"
+            if path.suffix not in (".npy", ".csv", ".parquet") or not ("oof" in path.name.lower() or in_oof_dir):
                 continue
             test_path = _partner(path)
             if test_path is None:
@@ -91,7 +102,7 @@ def discover(train_ids, test_ids):
                     continue
                 found.append(dict(name=_member_name(bank, path), bank=bank, oof=o, test=t, folds=None))
             else:
-                for col, o, t, folds in _read_csv_members(path, test_path, train_ids, test_ids):
+                for col, o, t, folds in _read_table_members(path, test_path, train_ids, test_ids):
                     base = _member_name(bank, path)
                     name = base if col == "pred" else f"{base}_{col}"
                     found.append(dict(name=name, bank=bank, oof=o, test=t, folds=folds))
