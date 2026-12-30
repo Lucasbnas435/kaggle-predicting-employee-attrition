@@ -82,6 +82,8 @@ Unless noted, training folds also include the original dataset rows with weight 
 | 16_blend_v3 | Rank blend of stack v2 with a two-file honest public partner (w = 0.05 / 0.10) | — | 0.83955 / 0.83954 |
 | 17_stack_v4 | Nested LR stack over 489 members (banks refreshed 2026-12-26) | **0.83801** | 0.83880 |
 | 18_blend_v4 | Rank blend of stack v4 with the two-file partner (w = 0.05 / 0.10) | — | 0.83955 / 0.83955 |
+| 19_stack_v5 | Nested LR stack over 493 members (banks refreshed 2026-12-30) | **0.83807** | 0.83884 |
+| 20_blend_v5 | Rank blend of stack v5 with the two-file partner (w = 0.05 / 0.10) | — | **0.83956** / **0.83956** |
 
 Findings:
 - The signal is mostly additive: Optuna picked depth-3 trees with strong regularization, and no engineered
@@ -98,6 +100,8 @@ Findings:
   negative weights, and those contrasts between near-identical members carry signal.
 - The 2026-12-26 bank refresh (30 new members: manmandeai's MLP/GenTF runs, sarath02003's five models and
   vedant26s's fixed-order GPT-2, AUC 0.83703) lifts the stack to 0.83801 (+0.00004 over v2, 4/5 folds).
+- The 2026-12-30 refresh (next2060's updated bank and anshumansingh001's two GAM-offset neural members, AUC
+  0.83708 / 0.83717) lifts the stack again to 0.83807 (+0.00006 over v4, 4/5 folds; LB 0.83884).
 - Spreading the public partner over two honest files (16) scores the same as one (14) on the public split
   (0.83955 vs 0.83956); it is kept as the less author-dependent choice for the private split.
 - Not used on purpose: the newest top public files (NARWHAL, LB 0.84165) infer public-split labels from hundreds
@@ -105,7 +109,7 @@ Findings:
 - Kaggle GPU notebooks were considered but not used: the GPU model families (RealMLP on tokens, generative
   transformers) are already in the banks, and our own members add nothing to the stack.
 
-Run order: `01` → `02` → `03` → `04` (writes `models/feature_set.json`) → `05`–`08` and `10` (any order) → `09` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18`.
+Run order: `01` → `02` → `03` → `04` (writes `models/feature_set.json`) → `05`–`08` and `10` (any order) → `09` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20`.
 Notebooks `11` and `12` need the public files below in `data/`.
 
 ## Public work used
@@ -118,7 +122,8 @@ Notebooks `11` and `12` need the public files below in `data/`.
   goodpjw2008/s6e12-attrition-series-artifacts, amanatar/s6e12-5fold-canonical-oof-bank,
   noir1112/s6e12-attrition-oof-and-test-prediction-bank; for `17_stack_v4` also manmandeai/s6e12-employee-attrition-oof-and-test-predictions,
   sarath02003/s6e12-oof-test-5-diverse-models, vedant26s/s6e12-gpt2-fixed-order-oof (CC BY 4.0) and
-  dhananjayk2609/s6e12-attrition-own-members. Validation report: `models/extra_banks_report.csv`.
+  dhananjayk2609/s6e12-attrition-own-members; for `19_stack_v5` also anshumansingh001/s6e12-endgame-r383-r385
+  (`r383` folder only). Validation report: `models/extra_banks_report.csv`.
 - Public partner for `14_blend_v2`: output of goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-83956
   (`data/public_subs_v2/goodpjw2008`); `16_blend_v3` averages it with the malyshevdanil file below.
 - Best public submission for `12_public_blend`:
