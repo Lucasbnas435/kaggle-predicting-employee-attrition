@@ -1,31 +1,24 @@
-# [Private {RANK}] Honest nested stack over the public OOF banks: what held up on the private LB
-
-<!--
-DRAFT. Fill before posting:
-- {RANK}: final private rank.
-- {SELECTED}: the two submissions selected for final scoring, as shown on the submissions page.
-The rank must be attributed to the selected submission with the higher private score (see "Final selection").
--->
+# [Private 219th] Honest nested stack over the public OOF banks: what held up on the private LB
 
 Thanks to everyone who shared OOF banks and notebooks in this competition: most of my score is built on them.
 This is a short write-up of my approach and of what the private leaderboard said about it.
 
 ## Final selection and where the rank comes from
 
-I selected {SELECTED}. Private scores of my main candidates:
+I selected `blend_v5_w10` and `stack_v5_lr` as my two final submissions:
 
 | submission | what it is | CV | public | private |
 |---|---|---|---|---|
 | `stack_v5_lr` | nested logistic stack over 493 OOF members (my own stack) | 0.83807 | 0.83884 | **0.83889** |
 | `blend_v5_w10` | 10% my stack + 90% two public files (rank blend) | — | **0.83956** | 0.83841 |
-| `blend_v5_w05` | 5% my stack + 95% two public files | — | 0.83956 | 0.83835 |
 
-{ATTRIBUTION}
+**My final rank, 219th, comes from `stack_v5_lr` (private 0.83889), the nested stack published in the notebook
+below.** The other selected submission, `blend_v5_w10`, scored 0.83841 on the private LB and did not set the rank.
 
-The rank-blends with public files were my best on the public LB but lost ~0.0005 on the private LB against
-the plain stack, which was better on CV all along. The honest CV was the better guide.
+The blend with public files was my best on the public LB (0.83956 vs 0.83884) but lost ~0.0005 to the plain
+stack on the private LB. The stack was the one backed by honest CV, and the CV was the better guide.
 
-## The stack (the submission behind the rank, if selected)
+## The stack (the submission behind the rank)
 
 Notebook: [S6E12 | Honest nested stack over public OOF banks](https://www.kaggle.com/code/lucasbnas/s6e12-honest-nested-stack-over-public-oof-banks)
 
