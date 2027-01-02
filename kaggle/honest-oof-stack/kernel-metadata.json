@@ -1,0 +1,29 @@
+{
+  "id": "lucasbnas/s6e12-honest-nested-stack-over-public-oof-banks",
+  "title": "S6E12 | Honest nested stack over public OOF banks",
+  "code_file": "s6e12-honest-nested-stack-over-public-oof-banks.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "dariushafshar/s6e12-oof-super-bank",
+    "amanatar/s6e12-5fold-canonical-oof-bank",
+    "anshumansingh001/s6e12-endgame-r383-r385",
+    "dhananjayk2609/s6e12-attrition-own-members",
+    "goodpjw2008/s6e12-attrition-series-artifacts",
+    "lucifer19/golden-signal-s6e12-members",
+    "manmandeai/s6e12-employee-attrition-oof-and-test-predictions",
+    "next2060/s6e12-oof-judge",
+    "noir1112/s6e12-attrition-oof-and-test-prediction-bank",
+    "sarath02003/s6e12-oof-test-5-diverse-models",
+    "superduperspacezebra/s6e12-giraffe-pure-oof-bank",
+    "vedant26s/s6e12-gpt2-fixed-order-oof",
+    "lucasbnas/s6e12-attrition-own-oof-members"
+  ],
+  "competition_sources": [
+    "playground-series-s6e12"
+  ],
+  "kernel_sources": []
+}

@@ -1,0 +1,8 @@
+{
+  "id": "lucasbnas/s6e12-attrition-own-oof-members",
+  "title": "S6E12 Attrition: own OOF + test members",
+  "subtitle": "8 models on StratifiedKFold(5, shuffle, seed 42): value-TE, tuned GBDTs, CatBoost, spline LR",
+  "description": "Out-of-fold and test predictions (probabilities, float64, train.csv / test.csv row order) of 8 of my models for Playground Series S6E12, all on StratifiedKFold(n_splits=5, shuffle=True, random_state=42).\n\n| member | CV AUC |\n|---|---|\n| glm_lgb_vte | 0.83670 |\n| xgb_vte | 0.83656 |\n| lgb_vte | 0.83651 |\n| lgb_tuned | 0.83634 |\n| xgb_tuned | 0.83627 |\n| catboost | 0.83580 |\n| lgb_baseline | 0.83511 |\n| logreg | 0.83214 |\n\nFiles: `<member>_oof.npy` (699,689) and `<member>_test.npy` (299,867). Used by the notebook 'S6E12 | Honest nested stack over public OOF banks'. Code: https://github.com/Lucasbnas435/kaggle-predicting-employee-attrition",
+  "licenses": [{"name": "CC0-1.0"}],
+  "keywords": ["tabular", "binary classification"]
+}
